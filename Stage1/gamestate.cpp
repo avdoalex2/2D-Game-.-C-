@@ -1,21 +1,42 @@
 #include "GameState.h"
+#include "level.h"
+
+GameState::GameState()
+{
+}
 
 void GameState::init()
 {
+
+	m_current_level = new Level();
+	m_current_level->init();
+
+	m_player = new Player("Player");
+	m_player->init();
+
+	graphics::preloadBitmaps(getAssetsDir());
 }
 
 void GameState::draw()
 {
-	graphics::drawRect(state.m_canvas_width / 2.0f + state.m_global_offset_x, state.m_canvas_height / 2.0f + state.m_global_offset_y
-		, state.m_canvas_width * 2.0f, state.m_canvas_height, state.m_brush_background); // draw the background
 
+	if(!m_current_level)
+		return;
 
-	graphics::drawRect(state.m_canvas_width / 2.0f, state.m_canvas_height / 2.0f
-		, state.m_player_size, state.m_player_size, state.m_brush_player); // draw the player
+	m_current_level->draw();
 }
 
 void GameState::update(float dt)
 {
+
+	if(dt > 500) {
+		return;
+	}
+
+
+	if (!m_current_level)
+		return;
+	m_current_level->update(dt);
 }
 
 GameState* GameState::getInstance() // get the singleton instance
